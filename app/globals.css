@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
+/* ===== 配色（要件定義書 4.1）=====
+   値は試作（docs/prototype.html）の :root から移したもの。
+   ダークを基本にし、端末がライト設定のときだけ上書きする。切り替えは CSS だけで行い、再読み込みは不要（F-09）。
+   --accent-rgb は Canvas で透明度を付けて描くために JavaScript から読む。 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0d0d0e;
+  --surface: #161618;
+  --surface-2: #1d1d20;
+  --ink: #f1f1ef;
+  --sub: #8e8e8b;
+  --faint: #56565b;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #6e9ff0;
+  --accent-rgb: 110, 159, 240;
+  --on-accent: #0a1222;
+  --bar: #3a3a3f;
+
+  /* 余白・ナビの高さ・iPhone の安全領域（4.3） */
+  --pad: clamp(20px, 5vw, 56px);
+  --nav-h: 58px;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #f3f2ef;
+    --surface: #fbfbfa;
+    --surface-2: #ecebe7;
+    --ink: #131313;
+    --sub: #6a6a68;
+    --faint: #a9a9a6;
+    --line: rgba(0, 0, 0, 0.1);
+    --accent: #2b5fc4;
+    --accent-rgb: 43, 95, 196;
+    --on-accent: #fff;
+    --bar: #d3d2ce;
+
+    color-scheme: light;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* PC ではナビが画面上に移り、少し高くなる */
+@media (min-width: 960px) {
+  :root {
+    --nav-h: 60px;
+  }
+}
+
+/* ===== Tailwind のテーマ =====
+   値が端末の設定で変わる変数を参照するため、inline を付ける。
+   例：bg-bg、bg-surface、text-ink、text-sub、border-line、text-accent、bg-accent/35、font-head */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-bar: var(--bar);
+
+  /* フォント（4.2）。--font-shippori などは app/fonts.ts の next/font が <html> に付ける */
+  --font-head: var(--font-shippori), serif;
+  --font-body: var(--font-zen-kaku), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+}
+
+/* 画面幅の区切り（4.3）：tab = 640px〜（タブレット）、pc = 960px〜（PC）。
+   Tailwind の既定の区切り（sm・md・lg など）は使わないので消す */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tab: 40rem;
+  --breakpoint-pc: 60rem;
+}
+
+/* ===== 基本のスタイル（試作から移したもの）===== */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--safe-t) + 12px);
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button {
+    cursor: pointer;
+    text-align: left;
+  }
+
+  @media (min-width: 960px) {
+    html {
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+    }
+  }
+
+  /* 「視差効果を減らす」がオンのときは、なめらかなスクロールも止める（4.4） */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
