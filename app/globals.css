@@ -68,10 +68,11 @@
   --color-on-accent: var(--on-accent);
   --color-bar: var(--bar);
 
-  /* フォント（4.2）。--font-shippori などは app/fonts.ts の next/font が <html> に付ける */
-  --font-head: var(--font-shippori), serif;
-  --font-body: var(--font-zen-kaku), sans-serif;
-  --font-mono: var(--font-dm-mono), monospace;
+  /* フォント（4.2）。--font-shippori などは app/fonts.ts の next/font が <html> に付ける。
+     代わりのフォント（serif など）は fonts.ts の fallback で指定済みなので、ここでは足さない */
+  --font-head: var(--font-shippori);
+  --font-body: var(--font-zen-kaku);
+  --font-mono: var(--font-dm-mono);
 }
 
 /* 画面幅の区切り（4.3）：tab = 640px〜（タブレット）、pc = 960px〜（PC）。
