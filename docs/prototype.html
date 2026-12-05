@@ -7,6 +7,22 @@
   <meta name="theme-color" content="#0d0d0e" />
   <title>Supu — Portfolio</title>
 
+  <!-- 入りの演出（要件定義 3.1.1）を出すかどうかを、最初の描画の前に決める。
+       JavaScript が動かないときはこのクラスが付かないので、最初の画面がそのまま出る -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      if (q.get("theme")) d.dataset.theme = q.get("theme");
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // 「視差効果を減らす」がオン、#works などのリンクで途中から開いた、?intro=0 のときは出さない
+      if (!reduce && !location.hash && q.get("intro") !== "0") {
+        d.classList.add("intro");
+        // 再読み込みでスクロール位置が戻ると着地先が画面外になるため、上から始める
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -61,6 +77,12 @@
     .shots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
     .thumb.sm { margin-bottom:0; font-size:10px; }
     .title-card .kanji { font-family:var(--head); font-weight:800; font-size:clamp(76px, 23vw, 120px); line-height:1.05; letter-spacing:.04em; margin-top:10px; white-space:nowrap; }
+    /* 我逢人：細い輪郭線の上に、塗り（.lt）と右下にずれた差し色の輪郭（.ol＝版ずれ）を重ねる。
+       演出の間は --lit で左から灯す。演出が無いときは最初から灯った状態（最終状態） */
+    .title-card .kanji { position:relative; display:inline-block; color:transparent; -webkit-text-stroke:1px var(--faint); }
+    .kanji .ol, .kanji .lt { position:absolute; left:0; top:0; width:var(--lit,104%); overflow:hidden; white-space:nowrap; pointer-events:none; }
+    .kanji .ol { left:3.5px; top:3.5px; color:transparent; -webkit-text-stroke:1px var(--accent); }
+    .kanji .lt { color:var(--ink); -webkit-text-stroke:0; -webkit-mask-image:var(--lit-mask,none); mask-image:var(--lit-mask,none); }
     .title-card .yomi { font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:var(--sub); margin-top:4px; }
     .title-card .gloss { font-family:var(--head); font-weight:600; font-size:15px; line-height:1.9; margin-top:16px; }
     .title-card .gloss .ph { display:inline-block; }
@@ -370,9 +392,37 @@
     }
 
     @media (prefers-reduced-motion:reduce) { .meta-top .rec i { animation:none; } .sheet, .scrim, .lyric { transition:none; } html { scroll-behavior:auto; } }
+
+    /* ===== 入りの演出（要件定義 3.1.1） ===== */
+    #introCover { display:none; }
+    html.intro #introCover { display:block; position:fixed; inset:0; z-index:70; background:var(--bg); }
+    /* 演出の間、最初の画面の他の項目は隠しておき、着地に合わせて浮かび上がらせる */
+    html.intro .meta-top, html.intro .title-card .no, html.intro .yomi, html.intro .gloss, html.intro .credits,
+    html.intro .pitch, html.intro .lyrics, html.intro .lyrics-hint, html.intro .remote { opacity:0; }
+    html.intro #cv { visibility:hidden; }
+    /* 保険：JavaScript が途中で止まったり遅れたりして演出が始まらなくても、6 秒で最初の画面を出す */
+    @keyframes introFailShow { to { opacity:1; } }
+    @keyframes introFailHide { to { opacity:0; visibility:hidden; } }
+    html.intro #introCover { animation:introFailHide .5s 6s forwards; }
+    html.intro .meta-top, html.intro .title-card .no, html.intro .yomi, html.intro .gloss, html.intro .credits,
+    html.intro .pitch, html.intro .lyrics, html.intro .lyrics-hint, html.intro .remote { animation:introFailShow .5s 6s forwards; }
+    html.intro #cv { animation:introFailShow 0s 6s forwards; }
+    /* 演出が動き出したら保険は止め、JavaScript が透明度を決める */
+    html.intro-run, html.intro-run body { overflow:hidden; }
+    html.intro-run #introCover { animation:none; opacity:var(--cover,1); }
+    html.intro-run .meta-top, html.intro-run .title-card .no, html.intro-run .yomi, html.intro-run .gloss, html.intro-run .credits,
+    html.intro-run .pitch, html.intro-run .lyrics, html.intro-run .lyrics-hint, html.intro-run .remote { animation:none; opacity:var(--ui,0); }
+    html.intro-run #cv { animation:none; }
+    #introFx { position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:71; pointer-events:none; }
+    /* 画面全体がスキップのボタン。どこをクリック・タップしても、Enter でもスキップする */
+    #introSkip { position:fixed; inset:0; z-index:72; margin:0; padding:0 calc(22px + var(--safe-r, 0px)) calc(22px + env(safe-area-inset-bottom)) 0; border:0; background:transparent; cursor:pointer;
+      display:flex; align-items:flex-end; justify-content:flex-end; font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--sub); -webkit-tap-highlight-color:transparent; }
+    #introSkip:focus { outline:none; }
+    #introSkip span { opacity:var(--hint,0); }
   </style>
 </head>
 <body>
+  <div id="introCover" aria-hidden="true"></div>
 
   <!-- ================= アイコン ================= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -394,7 +444,7 @@
 
     <div class="title-card">
       <div class="no">STUDENT DEVELOPER<span class="grad">28卒</span></div>
-      <h1 class="kanji">我逢人</h1>
+      <h1 class="kanji">我逢人<span class="ol" aria-hidden="true">我逢人</span><span class="lt" aria-hidden="true">我逢人</span></h1>
       <div class="yomi">がほうじん</div>
       <p class="gloss"><span class="ph">すべての出逢いが、</span><span class="ph">いまの私を</span><span class="ph">つくっている。</span></p>
       <dl class="credits">
@@ -594,6 +644,7 @@
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let introOn = document.documentElement.classList.contains("intro");   // 入りの演出の最中は、通常の音程バーを止めておく
 
     // 比較用：?theme=light / ?theme=dark で固定表示
     const forced = new URLSearchParams(location.search).get("theme");
@@ -718,6 +769,7 @@
     }
     let t0 = performance.now(), visible = true;
     function draw(now) {
+      if (introOn) return;
       const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
       if (cv.width !== Math.round(w*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
       ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
@@ -761,7 +813,138 @@
     }
     new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting && !document.hidden; if (visible && !was) requestAnimationFrame(draw); }).observe(cv);
     document.addEventListener("visibilitychange", () => { const was = visible; visible = !document.hidden; if (visible && !was) requestAnimationFrame(draw); });
-    requestAnimationFrame(draw);
+    if (introOn) runIntro(); else requestAnimationFrame(draw);
+
+    /* ================= 入りの演出（要件定義 3.1.1） ================= */
+    // 音程バー 1 本を拡大した状態から、発光 → 光が消える → 時計回りに 1.25 回転しながら引く →
+    // 音程バー欄に着地 → 左から青に変わる → 我逢人が左から灯る。合計約 6.5 秒。
+    // 旋律の時計（ts）は、回転が終わって他の項目が浮かび上がるまで 0 で止めておき、そこから歌詞と一緒に動き出す。
+    function runIntro() {
+      const D = document.documentElement, kanji = document.querySelector(".kanji");
+      const ZS = 2.0, LAND = 4.8, START = 5.2, END = 6.5, S0 = 14, R0 = -2.5 * Math.PI;
+      const JR = .32, PPS = 70, LO = -1.5, HI = 15.5;
+      const cl = k => Math.max(0, Math.min(1, k));
+      const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+      const eout = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 4);
+      const forcedTheme = D.dataset.theme;
+      const isDark = () => forcedTheme ? forcedTheme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+
+      let fx = null, sk = null, guard = 0, onKey = null, ended = false, skipped = false;
+      // 始められないときは、最初から最終状態にする
+      const b0 = cv.getBoundingClientRect();
+      if (performance.now() > 5000 || b0.top < 0 || b0.bottom > innerHeight) return finish(0);
+
+      D.classList.add("intro-run");
+      fx = document.createElement("canvas"); fx.id = "introFx"; fx.setAttribute("aria-hidden", "true");
+      sk = document.createElement("button"); sk.id = "introSkip"; sk.type = "button";
+      sk.setAttribute("aria-label", "演出をスキップ"); sk.innerHTML = "<span>スキップ ›</span>";
+      document.body.append(fx, sk);
+      const g = fx.getContext("2d");
+      const skip = () => { skipped = true; };
+      sk.addEventListener("click", skip);
+      onKey = e => { if (e.key === "Enter") { e.preventDefault(); skip(); } };
+      addEventListener("keydown", onKey);
+      const tBegin = performance.now();
+      guard = setTimeout(() => finish(0), (END + 3) * 1000);   // 保険：何かで止まっても最終状態にする
+
+      const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+
+      function frame(now) {
+        if (ended) return;
+        if (skipped) return finish(0);   // スキップしたら、歌詞と音程バーは頭から動き出す
+        const t = (now - tBegin) / 1000;
+        const ts = Math.max(0, t - START);
+        if (t >= END) return finish(ts);
+
+        const W = innerWidth, H = innerHeight, d = Math.min(2, devicePixelRatio || 1);
+        if (fx.width !== Math.round(W * d) || fx.height !== Math.round(H * d)) { fx.width = Math.round(W * d); fx.height = Math.round(H * d); }
+        const b = cv.getBoundingClientRect(), BX = b.left, BY = b.top, BW = b.width, BH = b.height, JX = Math.round(BW * JR);
+        const yOf = n => (BH - 8) - (n - LO) / (HI - LO) * (BH - 16);
+        const dark = isDark(), ACC = C.rgb, BAR = C.bar, LINE = C.line;
+
+        // 寄っている先：最初の言葉のバー（判定ラインの上に乗っている 1 本）の中央
+        const n0 = notes[0], fxp = BX + JX + (n0[1] * PPS - 3) / 2, fyp = BY + yOf(n0[0]);
+        let S = 1, r = 0;
+        if (t < ZS) { S = S0 * (1 + t * .02); r = R0; }
+        else if (t < LAND) { const p = (t - ZS) / (LAND - ZS), e = eout(p); S = Math.pow(S0 * (1 + ZS * .02), 1 - e); r = R0 * Math.pow(1 - p, 3); }
+        const qk = 1 - Math.log(S) / Math.log(S0 * (1 + ZS * .02));
+        const a0 = cl(t / .6);
+        const gw = t < .5 ? 0 : t < 1.3 ? ease((t - .5) / .8) : t < ZS ? 1 - ease((t - 1.3) / (ZS - 1.35)) : 0;
+
+        g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+        g.translate(W/2 + (fxp - W/2) * qk, H/2 + (fyp - H/2) * qk); g.scale(S, S); g.rotate(r); g.translate(-fxp, -fyp);
+        g.save(); g.beginPath(); g.rect(BX, BY - 400, BW, BH + 800); g.clip();
+        const sw = t < LAND + .15 ? -1 : BX + ease(cl((t - LAND - .15) / .8)) * (BW + 10);   // 左から青に変わる境目
+        const k2 = ease(cl((t - 5.8) / .7));                                                // 発光が消えて試作どおりに落ち着く
+        for (let k = -1; k <= 2; k++) {
+          const base = Math.floor(ts / total) * total + k * total;
+          for (let i = 0; i < notes.length; i++) {
+            const n = notes[i][0]; if (n === null) continue;
+            const x0 = BX + JX + (base + starts[i] - ts) * PPS, x1 = x0 + notes[i][1] * PPS - 3;
+            if (x1 < BX - 10 || x0 > BX + BW + 10) continue;
+            const y = BY + yOf(n) - 3, passed = x1 < BX + JX, hot = passed || x0 <= BX + JX + .5;
+            if (x1 > sw) {   // 動いている間：白いバー（ダークは発光、ライトは影）
+              g.globalAlpha = a0;
+              if (dark) {
+                if (gw > 0) { g.shadowColor = "rgba(255,255,255,.95)"; g.shadowBlur = 46 * gw; }
+                g.fillStyle = hot ? "rgba(248,248,246,1)" : "rgba(205,205,208,.8)"; rr(x0, y, x1 - x0, 6, 3); g.fill(); if (gw > .3) g.fill();
+              } else {
+                const sk2 = hot ? 1 : .6, [ar, ag, ab] = ACC.split(",").map(Number);
+                g.shadowColor = `rgba(${Math.round(19 + (ar - 19) * gw)},${Math.round(19 + (ag - 19) * gw)},${Math.round(19 + (ab - 19) * gw)},${(.26 + .29 * gw) * sk2})`;
+                g.shadowBlur = 40; g.fillStyle = "#ffffff"; rr(x0, y, x1 - x0, 6, 3); g.fill();
+              }
+              g.shadowBlur = 0; g.globalAlpha = 1;
+            }
+            if (x0 < sw) {   // 止まったあと：通過済みは青く一瞬発光、これからのバーはグレー
+              g.save(); g.beginPath(); g.rect(x0 - 2, y - 30, sw - x0 + 2, 66); g.clip();
+              if (passed) { g.shadowColor = `rgba(${ACC},.9)`; g.shadowBlur = 14 * (1 - k2); g.fillStyle = `rgba(${ACC},${1 - .65 * k2})`; }
+              else g.fillStyle = BAR;
+              rr(x0, y, x1 - x0, 6, 3); g.fill(); g.restore();
+            }
+          }
+        }
+        g.restore();   // 切り抜きだけを戻す（回転・拡大はそのまま。判定ラインもバーと一緒に回る）
+        const va = cl((t - LAND - .2) / .5);
+        if (va > 0) {   // 判定ラインと歌った声の線
+          g.fillStyle = LINE; g.fillRect(BX + JX, BY, 1, BH);
+          g.save(); g.beginPath(); g.rect(BX, BY, Math.min(BW, sw - BX), BH); g.clip();
+          g.globalAlpha = va; g.strokeStyle = `rgb(${ACC})`; g.lineWidth = 2.2; g.lineCap = "round"; g.lineJoin = "round";
+          g.beginPath(); let pen = false;
+          for (let x = 0; x <= JX; x += 2) { const v = voiceAt(ts - (JX - x) / PPS); if (v === null) { pen = false; continue; } const y = BY + yOf(v); if (!pen) { g.moveTo(BX + x, y); pen = true; } else g.lineTo(BX + x, y); }
+          g.stroke(); g.restore(); g.globalAlpha = 1;
+          const v = voiceAt(ts);
+          if (v !== null) { g.globalAlpha = va; g.fillStyle = `rgb(${ACC})`; g.beginPath(); g.arc(BX + JX, BY + yOf(v), 4, 0, 6.283); g.fill(); g.globalAlpha = 1; }
+        } else if (t >= ZS) { g.fillStyle = dark ? "rgba(255,255,255,.35)" : LINE; g.fillRect(BX + JX, BY - 2, 1, BH + 4); }
+        const v = voiceAt(ts);
+        hz.textContent = v !== null && t > START ? (261.63 * Math.pow(2, v / 12)).toFixed(1) + " Hz" : "— Hz";
+
+        // 背景が消え、他の項目が浮かび上がる
+        D.style.setProperty("--cover", (1 - cl((t - LAND + .2) / .6)).toFixed(3));
+        D.style.setProperty("--ui", cl((t - LAND + .2) / .6).toFixed(3));
+        D.style.setProperty("--hint", (t < LAND ? cl(t - .3) * .8 : 0).toFixed(3));
+        // 我逢人が左から灯る（境目を 60px ぼかす）
+        const wp = cl((t - 5.1) / 1.1);
+        kanji.style.setProperty("--lit", (wp >= 1 ? 104 : wp * 104) + "%");
+        kanji.style.setProperty("--lit-mask", wp >= 1 ? "none" : "linear-gradient(90deg,#000 calc(100% - 60px),transparent)");
+        // 歌詞は旋律の時計と一緒に動く（START までは 1 行目の頭で止まっている）
+        tickLyrics(ts);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      // 最終状態にして、通常の音程バーに引き継ぐ（旋律は同じ時刻の続きから）
+      function finish(ts) {
+        if (ended) return; ended = true;
+        clearTimeout(guard); if (onKey) removeEventListener("keydown", onKey);
+        if (fx) fx.remove(); if (sk) sk.remove();
+        ["--cover", "--ui", "--hint"].forEach(k => D.style.removeProperty(k));
+        kanji.style.removeProperty("--lit"); kanji.style.removeProperty("--lit-mask");
+        D.classList.remove("intro", "intro-run");
+        introOn = false;
+        t0 = performance.now() - ts * 1000; li = -1;
+        requestAnimationFrame(draw);
+      }
+    }
 
 
     /* ================= 表示時のアニメーション ================= */
