@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // 静的書き出し：next build で out/ に HTML・CSS・JS を書き出す（要件定義書 6.1）
+  output: "export",
+  // 静的書き出しでは画像最適化のサーバーが無いため、画像はそのまま配信する（要件定義書 6.2）
+  images: { unoptimized: true },
+  // Tailwind CSS v4 を Turbopack のローダーで読み込む
   turbopack: {
     rules: {
       "*.css": {
