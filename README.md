@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# supu-portfolio
 
-## Getting Started
+Supu のポートフォリオ（supu361.dev）。スマホ優先の 1 ページの静的サイトです。
 
-First, run the development server:
+## 設計資料
+
+- [`docs/requirements.md`](docs/requirements.md) … 要件定義書（内容・機能・受け入れ条件・技術・セキュリティ・進め方）
+- [`docs/prototype.html`](docs/prototype.html) … 試作 HTML（見た目・動き・文言の正本）
+
+## 技術
+
+- TypeScript / Next.js 16（App Router、`output: 'export'` の静的書き出し）
+- Tailwind CSS v4（色とフォントは `app/globals.css` の `@theme` で定義）
+- フォントは `next/font` で自分のサイトから配信
+- 配信は Cloudflare Workers の静的アセット、アクセス解析は Cloudflare Web Analytics
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # 開発サーバー（http://localhost:3000）
+npm run build    # 静的ファイルを out/ に書き出す
+npm run lint     # ESLint
+npx tsc --noEmit # 型チェック
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 配信
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build` で書き出した `out/` を、Cloudflare Workers の静的アセットとして配信します。配信の設定（`wrangler.jsonc` など）は、要件定義書 9.1 の「Cloudflare への配信」の段階で追加します。
