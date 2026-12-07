@@ -43,3 +43,4 @@ export default function Home() {
     </main>
   );
 }
+export const typeCheckProbe: number = "x";
