@@ -1,0 +1,42 @@
+# PR と main への push のたびに、型・Lint・ビルド・脆弱性をチェックする（要件定義書 8.1・8.2）
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# コードを読むだけ。どこにも書き込まない
+permissions:
+  contents: read
+
+# 同じブランチで新しい push があったら、古い実行は止める
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # next build が Vercel へ利用状況を送らないようにする
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Action はタグではなくコミットの SHA で固定する
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Node のバージョンは .nvmrc で決める
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npm audit --audit-level=high
