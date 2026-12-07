@@ -1,0 +1,23 @@
+# 依存パッケージと GitHub Actions の更新を週 1 回確認する（要件定義書 8.1）
+# パッチとマイナーの更新は 1 つの PR にまとめ、メジャーの更新は個別の PR にする
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
