@@ -11,6 +11,16 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # 7 系は CI の typecheck が失敗したので見送る（6 系は CI で確かめる）
+      - dependency-name: "typescript"
+        versions: [">=7"]
+      # 10 系は eslint-config-next が正式に対応しているか未確認なので見送る
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # Node は .nvmrc で 24 系なので、25 系以降の型は見送る
+      - dependency-name: "@types/node"
+        versions: [">=25"]
 
   - package-ecosystem: github-actions
     directory: /
