@@ -1,0 +1,7 @@
+# 配信時に付けるヘッダー（要件定義書 6.2・8.1）。ビルドで out/ にコピーされ、Cloudflare が読み取る（このファイル自体は配信されない）
+# CSP は S04 で追加する
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
+  X-Robots-Tag: noindex
