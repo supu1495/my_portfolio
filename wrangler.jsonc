@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Cloudflare 上の名前（S17 で配信するときに使う）
+  "name": "supu-portfolio",
+  // Workers の実行環境の版。入れている wrangler の workerd（2026-12-08）に合わせる
+  "compatibility_date": "2026-12-08",
+  // main（Worker のスクリプト）は置かない。静的ファイルの配信だけにする（要件定義書 6.1）
+  "assets": {
+    "directory": "./out",
+    // 存在しない URL には out/404.html を 404 のステータスで返す（F-10）
+    "not_found_handling": "404-page"
+  },
+  // *.workers.dev の URL とプレビュー用の URL を公開しない
+  "workers_dev": false,
+  "preview_urls": false,
+  // wrangler の利用状況を Cloudflare に送らない（このリポジトリの中だけで効く設定）
+  "send_metrics": false
+}
