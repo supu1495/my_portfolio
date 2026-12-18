@@ -76,17 +76,22 @@
     .thumb .play { display:block; width:40px; height:40px; margin:0 auto 6px; border-radius:50%; background:var(--accent); color:var(--on-accent); line-height:40px; font-size:14px; text-align:center; }
     .shots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
     .thumb.sm { margin-bottom:0; font-size:10px; }
-    .title-card .kanji { font-family:var(--head); font-weight:800; font-size:clamp(76px, 23vw, 120px); line-height:1.05; letter-spacing:.04em; margin-top:10px; white-space:nowrap; }
-    /* 我逢人：細い輪郭線の上に、塗り（.lt）と右下にずれた差し色の輪郭（.ol＝版ずれ）を重ねる。
-       演出の間は --lit で左から灯す。演出が無いときは最初から灯った状態（最終状態） */
-    .title-card .kanji { position:relative; display:inline-block; color:transparent; -webkit-text-stroke:1px var(--faint); }
-    .kanji .ol, .kanji .lt { position:absolute; left:0; top:0; width:var(--lit,104%); overflow:hidden; white-space:nowrap; pointer-events:none; }
-    .kanji .ol { left:3.5px; top:3.5px; color:transparent; -webkit-text-stroke:1px var(--accent); }
-    .kanji .lt { color:var(--ink); -webkit-text-stroke:0; -webkit-mask-image:var(--lit-mask,none); mask-image:var(--lit-mask,none); }
-    .title-card .yomi { font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:var(--sub); margin-top:4px; }
-    .title-card .gloss { font-family:var(--head); font-weight:600; font-size:15px; line-height:1.9; margin-top:16px; }
+    .title-card .title-mark { font-family:var(--head); font-weight:800; font-size:clamp(76px, 23vw, 120px); line-height:1.05; letter-spacing:.01em; margin-top:10px; white-space:nowrap; }
+    /* Supu：細い輪郭線の上に、塗り（.lt）と右下にずれた差し色の輪郭（.ol＝版ずれ）を重ねる。
+       演出の間は --lit で左から灯す。演出が無いときは最初から灯った状態（最終状態）。
+       「p」は下に伸びるので、.ol / .lt の下に余白を足して切れないようにする */
+    .title-card .title-mark { position:relative; display:inline-block; color:transparent; -webkit-text-stroke:1px var(--faint); }
+    .title-mark .ol, .title-mark .lt { position:absolute; left:0; top:0; width:var(--lit,104%); padding-bottom:.25em; overflow:hidden; white-space:nowrap; pointer-events:none; }
+    .title-mark .ol { left:3.5px; top:3.5px; color:transparent; -webkit-text-stroke:1px var(--accent); }
+    .title-mark .lt { color:var(--ink); -webkit-text-stroke:0; -webkit-mask-image:var(--lit-mask,none); mask-image:var(--lit-mask,none); }
+    /* 座右の銘：ラベル → 我逢人と読み（横並び・下揃え）→ 副題 */
+    .title-card .motto-label { font-family:var(--mono); font-size:11px; color:var(--sub); margin-top:14px; }
+    .title-card .motto { display:flex; align-items:baseline; gap:12px; margin-top:2px; }
+    .title-card .motto-word { font-family:var(--head); font-weight:800; font-size:44px; line-height:1.2; }
+    .title-card .yomi { font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:var(--sub); }
+    .title-card .gloss { font-family:var(--head); font-weight:600; font-size:15px; line-height:1.9; margin-top:10px; }
     .title-card .gloss .ph { display:inline-block; }
-    @media (min-width:960px) { .title-card .kanji { font-size:clamp(96px, 8vw, 132px); } .title-card .gloss { font-size:17px; } }
+    @media (min-width:960px) { .title-card .title-mark { font-size:clamp(96px, 8vw, 132px); } .title-card .motto-word { font-size:52px; } .title-card .gloss { font-size:17px; } }
     .title-card .no .grad { margin-left:12px; padding-left:12px; border-left:1px solid var(--line); color:var(--sub); letter-spacing:.08em; }
     .title-card .no { font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.12em; }
     .title-card h1 { font-family:var(--head); font-weight:800; font-size:clamp(58px,17vw,96px); line-height:1.05; letter-spacing:-.01em; margin-top:14px; }
@@ -397,20 +402,20 @@
     #introCover { display:none; }
     html.intro #introCover { display:block; position:fixed; inset:0; z-index:70; background:var(--bg); }
     /* 演出の間、最初の画面の他の項目は隠しておき、着地に合わせて浮かび上がらせる */
-    html.intro .meta-top, html.intro .title-card .no, html.intro .yomi, html.intro .gloss, html.intro .credits,
+    html.intro .meta-top, html.intro .title-card .no, html.intro .motto-label, html.intro .motto, html.intro .gloss, html.intro .credits,
     html.intro .pitch, html.intro .lyrics, html.intro .lyrics-hint, html.intro .remote { opacity:0; }
     html.intro #cv { visibility:hidden; }
     /* 保険：JavaScript が途中で止まったり遅れたりして演出が始まらなくても、6 秒で最初の画面を出す */
     @keyframes introFailShow { to { opacity:1; } }
     @keyframes introFailHide { to { opacity:0; visibility:hidden; } }
     html.intro #introCover { animation:introFailHide .5s 6s forwards; }
-    html.intro .meta-top, html.intro .title-card .no, html.intro .yomi, html.intro .gloss, html.intro .credits,
+    html.intro .meta-top, html.intro .title-card .no, html.intro .motto-label, html.intro .motto, html.intro .gloss, html.intro .credits,
     html.intro .pitch, html.intro .lyrics, html.intro .lyrics-hint, html.intro .remote { animation:introFailShow .5s 6s forwards; }
     html.intro #cv { animation:introFailShow 0s 6s forwards; }
     /* 演出が動き出したら保険は止め、JavaScript が透明度を決める */
     html.intro-run, html.intro-run body { overflow:hidden; }
     html.intro-run #introCover { animation:none; opacity:var(--cover,1); }
-    html.intro-run .meta-top, html.intro-run .title-card .no, html.intro-run .yomi, html.intro-run .gloss, html.intro-run .credits,
+    html.intro-run .meta-top, html.intro-run .title-card .no, html.intro-run .motto-label, html.intro-run .motto, html.intro-run .gloss, html.intro-run .credits,
     html.intro-run .pitch, html.intro-run .lyrics, html.intro-run .lyrics-hint, html.intro-run .remote { animation:none; opacity:var(--ui,0); }
     html.intro-run #cv { animation:none; }
     #introFx { position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:71; pointer-events:none; }
@@ -444,11 +449,11 @@
 
     <div class="title-card">
       <div class="no">STUDENT DEVELOPER<span class="grad">28卒</span></div>
-      <h1 class="kanji">我逢人<span class="ol" aria-hidden="true">我逢人</span><span class="lt" aria-hidden="true">我逢人</span></h1>
-      <div class="yomi">がほうじん</div>
-      <p class="gloss"><span class="ph">すべての出逢いが、</span><span class="ph">いまの私を</span><span class="ph">つくっている。</span></p>
+      <h1 class="title-mark">Supu<span class="ol" aria-hidden="true">Supu</span><span class="lt" aria-hidden="true">Supu</span></h1>
+      <div class="motto-label">座右の銘</div>
+      <div class="motto"><span class="motto-word">我逢人</span><span class="yomi">がほうじん</span></div>
+      <p class="gloss"><span class="ph">―すべての出逢いが、</span><span class="ph">いまの私を</span><span class="ph">つくっている。―</span></p>
       <dl class="credits">
-        <dt>名前</dt><dd>Supu</dd>
         <dt>所属</dt><dd>東京工科大学 CS学部 3年</dd>
         <dt>個人開発</dt><dd>Web アプリ（Python / TypeScript）</dd>
         <dt>好き</dt><dd>カラオケ・Mrs. GREEN APPLE・藤井風</dd>
@@ -817,10 +822,10 @@
 
     /* ================= 入りの演出（要件定義 3.1.1） ================= */
     // 音程バー 1 本を拡大した状態から、発光 → 光が消える → 時計回りに 1.25 回転しながら引く →
-    // 音程バー欄に着地 → 左から青に変わる → 我逢人が左から灯る。合計約 6.5 秒。
+    // 音程バー欄に着地 → 左から青に変わる → Supu が左から灯る。合計約 6.5 秒。
     // 旋律の時計（ts）は、回転が終わって他の項目が浮かび上がるまで 0 で止めておき、そこから歌詞と一緒に動き出す。
     function runIntro() {
-      const D = document.documentElement, kanji = document.querySelector(".kanji");
+      const D = document.documentElement, titleMark = document.querySelector(".title-mark");
       const ZS = 2.0, LAND = 4.8, START = 5.2, END = 6.5, S0 = 14, R0 = -2.5 * Math.PI;
       const JR = .32, PPS = 70, LO = -1.5, HI = 15.5;
       const cl = k => Math.max(0, Math.min(1, k));
@@ -922,10 +927,10 @@
         D.style.setProperty("--cover", (1 - cl((t - LAND + .2) / .6)).toFixed(3));
         D.style.setProperty("--ui", cl((t - LAND + .2) / .6).toFixed(3));
         D.style.setProperty("--hint", (t < LAND ? cl(t - .3) * .8 : 0).toFixed(3));
-        // 我逢人が左から灯る（境目を 60px ぼかす）
+        // Supu が左から灯る（境目を 60px ぼかす）
         const wp = cl((t - 5.1) / 1.1);
-        kanji.style.setProperty("--lit", (wp >= 1 ? 104 : wp * 104) + "%");
-        kanji.style.setProperty("--lit-mask", wp >= 1 ? "none" : "linear-gradient(90deg,#000 calc(100% - 60px),transparent)");
+        titleMark.style.setProperty("--lit", (wp >= 1 ? 104 : wp * 104) + "%");
+        titleMark.style.setProperty("--lit-mask", wp >= 1 ? "none" : "linear-gradient(90deg,#000 calc(100% - 60px),transparent)");
         // 歌詞は旋律の時計と一緒に動く（START までは 1 行目の頭で止まっている）
         tickLyrics(ts);
         requestAnimationFrame(frame);
@@ -938,7 +943,7 @@
         clearTimeout(guard); if (onKey) removeEventListener("keydown", onKey);
         if (fx) fx.remove(); if (sk) sk.remove();
         ["--cover", "--ui", "--hint"].forEach(k => D.style.removeProperty(k));
-        kanji.style.removeProperty("--lit"); kanji.style.removeProperty("--lit-mask");
+        titleMark.style.removeProperty("--lit"); titleMark.style.removeProperty("--lit-mask");
         D.classList.remove("intro", "intro-run");
         introOn = false;
         t0 = performance.now() - ts * 1000; li = -1;
