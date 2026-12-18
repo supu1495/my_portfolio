@@ -202,6 +202,7 @@ About / Works / Skills / Career / Contact の5項目。スマホでは画面下�
 | 罫線 | 黒 10% | 白 10% |
 | 差し色（青） | #2b5fc4 | #6e9ff0 |
 | グレーのバー | #d3d2ce | #3a3a3f |
+| ブラウザの枠の色（theme-color） | #f3f2ef | #0d0d0e |
 
 青は「今ここ・通過済み・押せるもの」にだけ使う。色は試作で確認済みだが、実装後に実機で最終調整する。
 
@@ -324,7 +325,7 @@ supu-portfolio/
 │  ├─ contact/          Contact
 │  └─ nav/              Nav（現在地の表示）
 ├─ data/               profile.ts、works.ts、skills.ts、career.ts
-├─ public/             動画・画像、_headers（X-Robots-Tag）
+├─ public/             動画・画像、_headers（セキュリティヘッダーと X-Robots-Tag）
 ├─ docs/               この要件定義書、試作 HTML
 ├─ wrangler.jsonc      Cloudflare の配信設定
 └─ AGENTS.md           Claude Code 向けの開発ルール
@@ -353,7 +354,8 @@ supu-portfolio/
 ### 8.1 セキュリティ
 
 - HTTPS のみで配信する（.dev ドメインは HTTPS が必須）
-- 配信時にセキュリティヘッダーを付ける（Content-Security-Policy、X-Content-Type-Options、Referrer-Policy、Permissions-Policy）。CSP で許可する外部の通信先は Cloudflare Web Analytics だけにする
+- 配信時にセキュリティヘッダーを付ける（Content-Security-Policy、X-Content-Type-Options、Referrer-Policy、Permissions-Policy、Strict-Transport-Security、X-Frame-Options、Cross-Origin-Opener-Policy、Cross-Origin-Resource-Policy）。CSP で許可する外部の通信先は Cloudflare Web Analytics だけにする
+  - Strict-Transport-Security は `max-age=63072000; includeSubDomains`、X-Frame-Options は `DENY`、Cross-Origin-Opener-Policy と Cross-Origin-Resource-Policy は `same-origin` にする
 - API キーやパスワードはリポジトリに置かない。Cloudflare の認証情報は GitHub の Secrets で管理する
 - Next.js はほぼ毎月セキュリティ修正が出るため、静的書き出しでも依存パッケージを更新する（Dependabot で通知を受ける）
 - AI が生成したコードは、本人が内容を確認してから取り込む
@@ -438,6 +440,7 @@ supu-portfolio/
 
 | 版 | 日付 | 内容 |
 | --- | --- | --- |
+| 2.2 | 2026-12-18 | 8.1 のセキュリティヘッダーに Strict-Transport-Security・X-Frame-Options・Cross-Origin-Opener-Policy・Cross-Origin-Resource-Policy を追加（S03）。4.1 にブラウザの枠の色（theme-color）を追加 |
 | 2.1 | 2026-12-06 | 入りの演出（3.1.1・F-11）を追加。文言「スキップ ›」を追加。4.1 に青の使い方の例外を追加。試作に入りの演出を反映 |
 | 2.0 | 2026-11-27 | デザインを作り直し（我逢人・モノトーン＋青・カラオケの演出）、公開先を Cloudflare（supu361.dev）に変更、文言・表記、セキュリティ、運用を追加 |
 | 1.0 | 2026-08 | 技術選定と初版の仕様書（portfolio-spec.md） |
