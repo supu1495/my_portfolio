@@ -240,22 +240,6 @@
     .wfoot .rsv { height:38px; padding:0 14px; display:inline-flex; align-items:center; border:1px solid var(--accent); color:var(--accent); font-size:13px; font-weight:700; white-space:nowrap; }
     .wfoot .rsv:active { background:var(--accent); color:var(--on-accent); }
 
-    /* Skills：トラック上のバー（使用＝青、学習中＝グレー） */
-    .tracks { margin-top:14px; border-top:1px solid var(--line); }
-    .track { display:grid; grid-template-columns:78px 1fr; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
-    .track dt { font-family:var(--mono); font-size:10px; color:var(--sub); letter-spacing:.1em; }
-    .track dd { position:relative; display:flex; flex-wrap:wrap; gap:6px; }
-    .chip2 { height:26px; padding:0 11px; display:inline-flex; align-items:center; border-radius:13px; font-size:12.5px; font-weight:500; white-space:nowrap;
-      opacity:0; transform:translateX(24px); transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 70ms); }
-    .chip2.use { background:rgba(var(--accent-rgb),.16); color:var(--ink); box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.45); }
-    .chip2.learn { background:var(--bar); color:var(--sub); }
-    .in .chip2 { opacity:1; transform:none; }
-    .legend2 { display:flex; gap:14px; justify-content:flex-end; margin-top:10px; font-family:var(--mono); font-size:10px; color:var(--sub); }
-    .legend2 span { display:inline-flex; align-items:center; gap:6px; }
-    .legend2 i { width:18px; height:8px; border-radius:4px; display:inline-block; }
-    .legend2 i.use { background:rgba(var(--accent-rgb),.3); box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.6); }
-    .legend2 i.learn { background:var(--bar); }
-
     /* Career：スクロールで線が引かれていくタイムライン */
     .tl2 { position:relative; list-style:none; margin-top:16px; padding-left:24px; }
     .tl2::before { content:""; position:absolute; left:4px; top:6px; bottom:6px; width:1px; background:var(--line); }
@@ -275,25 +259,7 @@
     .tl2 p { margin-top:5px !important; }
     .tl2 p { font-size:12.5px; color:var(--sub); margin-top:1px; }
 
-    @media (prefers-reduced-motion:reduce) { .reveal, .chip2 { opacity:1; transform:none; transition:none; } .tl2 li.now::after { animation:none; } }
-
-    /* Skills v2：技術ごとに「どこで使ったか」を添える */
-    .sk-group + .sk-group { margin-top:20px; }
-    .sk-group h3 { font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:.12em; color:var(--sub); padding-bottom:6px; }
-    .sk-list { list-style:none; border-top:1px solid var(--line); }
-    .sk-list li { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line);
-      opacity:0; transform:translateX(18px); transition:opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 60ms); }
-    .in .sk-list li { opacity:1; transform:none; }
-    .sk-list .mk { width:18px; height:7px; border-radius:4px; background:var(--accent); }
-    .sk-list .mk.learn { background:transparent; box-shadow:inset 0 0 0 1px var(--faint); }
-    .sk-list .nm { font-size:15px; font-weight:500; }
-    .sk-list .nm small { font-size:11.5px; font-weight:400; color:var(--sub); margin-left:6px; }
-    .sk-list .where { font-family:var(--mono); font-size:10.5px; color:var(--sub); text-align:right; }
-    .sk-list .lrn { font-style:normal; font-family:var(--mono); font-size:10px; color:var(--sub); border:1px solid var(--line); padding:1px 6px; margin-left:8px; vertical-align:2px; }
-    .sk-note { display:flex; gap:14px; justify-content:flex-end; margin-top:12px; font-family:var(--mono); font-size:10px; color:var(--sub); }
-    .sk-note span { display:inline-flex; align-items:center; gap:6px; }
-    .sk-note i { width:14px; height:6px; border-radius:3px; background:var(--accent); display:inline-block; }
-    .sk-note i.learn { background:transparent; box-shadow:inset 0 0 0 1px var(--faint); }
+    @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } .tl2 li.now::after { animation:none; } }
 
     /* Contact v2：締めくくりとして控えめに */
     .contact2 { margin-top:16px; }
@@ -306,26 +272,38 @@
     .icons a { display:inline-flex; align-items:center; gap:7px; padding:6px 0; font-family:var(--mono); font-size:12px; color:var(--sub); }
     .icons a .ic { width:16px; height:16px; }
     .icons a:active { color:var(--accent); }
-    @media (prefers-reduced-motion:reduce) { .sk-list li { opacity:1; transform:none; transition:none; } }
 
-    /* Skills v3：マークの形と濃さで「どこで使ったか」 */
-    .sk-list li { grid-template-columns:26px 1fr !important; }
-    .mk { width:18px; height:7px; border-radius:4px; display:inline-block; flex:none; }
-    .mk.work  { background:var(--accent); }
-    .mk.self  { background:rgba(var(--accent-rgb),.42); }
-    .mk.class { box-shadow:inset 0 0 0 1.2px rgba(var(--accent-rgb),.75); }
-    .mk.learn { border:1.2px dashed var(--faint); }
-    .mk-legend { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin:14px 0 22px; padding:12px 14px; background:var(--surface); border:1px solid var(--line); }
-    .mk-legend li { display:flex; align-items:center; gap:9px; font-size:12px; color:var(--sub); }
-
-    /* Skills：アイコンで「どこで使ったか」 */
-
-    #skills[data-v="c"] .mk { width:16px; height:16px; border-radius:0; border:0; box-shadow:none; background:var(--accent);
-      -webkit-mask:var(--m) center / contain no-repeat; mask:var(--m) center / contain no-repeat; }
-    #skills[data-v="c"] .mk.work  { --m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%277%27%20width%3D%2718%27%20height%3D%2713%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M9%207V5a1%201%200%20011-1h4a1%201%200%20011%201v2M3%2013h18%27/%3E%3C/svg%3E"); }
-    #skills[data-v="c"] .mk.self  { --m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3.5%2010.9c.6.5%201%201.2%201%202V16h5v-.1c0-.8.4-1.5%201-2A6%206%200%200%200%2012%203z%27/%3E%3C/svg%3E"); }
-    #skills[data-v="c"] .mk.class { --m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2%209.5l10-5%2010%205-10%205z%27/%3E%3Cpath%20d%3D%27M6%2011.5v4.5c0%201.6%202.7%203%206%203s6-1.4%206-3v-4.5M22%209.5v5%27/%3E%3C/svg%3E"); }
-    #skills[data-v="c"] .mk.learn { --m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021v-8M12%2013c0-4%203-6%207-6%200%204-3%206-7%206zM12%2015c0-3-2.5-5-6-5%200%203%202.5%205%206%205z%27/%3E%3C/svg%3E"); }
+    /* Skills（案 C4）：凡例 → 6 つの枠。行は「使った場所 → 技術名」。青いアイコンは実務（かばん）・個人開発（電球）の 2 種類だけ */
+    .sk-legend { list-style:none; display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:12px; color:var(--sub); }
+    .sk-legend li { display:inline-flex; align-items:center; gap:6px; }
+    .sk-use { width:14px; height:14px; flex:none; color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .sk-grid { margin-top:6px; }
+    .sk-box { padding:18px 0; border-bottom:1px solid var(--line); }
+    .sk-box:last-child { border-bottom:0; }
+    .sk-head { display:flex; align-items:center; gap:10px; }
+    .sk-ic { width:36px; height:36px; flex:none; display:grid; place-items:center; border-radius:8px; background:var(--surface-2); color:var(--ink); }
+    .sk-ic svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    .sk-head h3 { font-family:var(--body); font-size:16px; font-weight:700; line-height:1.4; min-width:0; }
+    /* 「?」：見た目は 17px の丸、押せる範囲は 44px（はみ出す分は負の余白で吸収して、見出しの高さを変えない） */
+    .sk-q { flex:none; width:44px; height:44px; margin:-4px -13px -4px auto; padding:0; border:0; background:transparent; color:var(--sub); display:grid; place-items:center; text-align:center; }
+    .sk-q span { width:17px; height:17px; border-radius:50%; box-shadow:inset 0 0 0 1px var(--sub); font-family:var(--mono); font-size:11px; line-height:17px; text-align:center; }
+    .sk-q:focus-visible { outline:2px solid var(--accent); outline-offset:-6px; border-radius:50%; }
+    .sk-box:has(.sk-pop:popover-open) .sk-q span { background:var(--accent); color:var(--on-accent); box-shadow:none; }
+    /* 説明：Popover API で開閉（JavaScript なし）。同時に開くのは 1 つ、外側タップと Esc で閉じる（popover="auto"）。
+       アンカー配置に対応したブラウザでは見出し（.sk-head）の下に重ね、対応していないブラウザでは画面の中央に出す。どちらも画面幅からはみ出さない */
+    .sk-pop { width:min(300px, calc(100vw - 32px)); margin:auto; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink);
+      font-size:13px; line-height:1.7; box-shadow:0 12px 32px rgba(0,0,0,.22); }
+    @supports (position-area:bottom) {
+      .sk-pop { inset:auto; margin:6px 0 0; position-area:bottom span-right; position-try-fallbacks:flip-inline; }
+    }
+    .sk-rows { list-style:none; margin-top:8px; padding-left:46px; }
+    .sk-rows li { padding:8px 0;
+      opacity:0; transform:translateX(18px); transition:opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 60ms); }
+    .sk-rows li + li { border-top:1px dotted var(--line); }
+    .in .sk-rows li { opacity:1; transform:none; }
+    .sk-where { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:var(--sub); }
+    .sk-tech { display:block; font-size:14.5px; font-weight:500; line-height:1.6; margin-top:2px; }
+    @media (prefers-reduced-motion:reduce) { .sk-rows li { opacity:1; transform:none; transition:none; } }
 
     /* ================= レスポンシブ（スマホ → タブレット → PC） ================= */
     :root { --pad:clamp(20px, 5vw, 56px); }
@@ -334,9 +312,9 @@
     @media (min-width:640px) {
       .wrap { max-width:760px; }
       .wlist { grid-template-columns:1fr 1fr; }
-      .sk-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 32px; }
-      .sk-cols .sk-group + .sk-group { margin-top:0; }
-      .sk-cols .sk-group { margin-bottom:20px; }
+      /* Skills：枠を 2 列にする。罫線は行ごとにそろえ、最後の行の 2 枠には引かない */
+      .sk-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
+      .sk-box:nth-last-child(2):nth-child(odd) { border-bottom:0; }
       .lyric { font-size:clamp(22px, 3.4vw, 28px); }
       .lyrics { height:124px; }
       .lyric.l2 { top:62px; }
@@ -377,11 +355,10 @@
       .sec > .sec-h .en { margin-left:0; }
       .sec > :not(.sec-h) { grid-column:2; }
       .sec-lead { margin-top:0; }
-      .wlist, .mk-legend, .tl2, .contact2 { margin-top:0; }
+      .wlist, .sk-legend, .tl2, .contact2 { margin-top:0; }
       .wbody h3 { font-size:22px; }
       .wfoot .rsv:hover, .mail-link:hover .addr, .icons a:hover { color:var(--accent); }
       .wfoot .rsv:hover { background:var(--accent); color:var(--on-accent); }
-      .mk-legend { grid-template-columns:repeat(4,auto); justify-content:start; gap:8px 26px; }
       .tl2 { max-width:640px; }
       .contact2 { max-width:640px; }
       .foot { padding-bottom:40px; }
@@ -501,52 +478,56 @@
     </section>
 
     <!-- ================= Skills ================= -->
-    <section class="sec" id="skills" data-v="c">
+    <section class="sec" id="skills">
       <div class="sec-h reveal"><span class="no">02</span><h2>Skills</h2><span class="en">技術</span></div>
-      <ul class="mk-legend reveal">
-        <li><i class="mk work"></i>実務（インターン）</li>
-        <li><i class="mk self"></i>個人開発</li>
-        <li><i class="mk class"></i>授業</li>
-        <li><i class="mk learn"></i>学習中</li>
+      <!-- 凡例：行の青いアイコンは 2 種類だけ -->
+      <ul class="sk-legend reveal">
+        <li><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>実務（インターン）</li>
+        <li><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>個人開発</li>
       </ul>
-      <div class="sk-cols">
-      <div class="sk-group reveal"><h3>FRONTEND</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk self"></i><span class="nm">TypeScript</span></li>
-        <li style="--i:1"><i class="mk self"></i><span class="nm">React</span></li>
-        <li style="--i:2"><i class="mk self"></i><span class="nm">Vite</span></li>
-        <li style="--i:3"><i class="mk learn"></i><span class="nm">Next.js</span></li>
-        <li style="--i:4"><i class="mk learn"></i><span class="nm">Tailwind CSS</span></li>
-      </ul></div>
-      <div class="sk-group reveal"><h3>BACKEND</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk work"></i><span class="nm">PHP</span></li>
-        <li style="--i:1"><i class="mk work"></i><span class="nm">FuelPHP</span></li>
-        <li style="--i:2"><i class="mk self"></i><span class="nm">Python</span></li>
-        <li style="--i:3"><i class="mk self"></i><span class="nm">FastAPI</span></li>
-        <li style="--i:4"><i class="mk self"></i><span class="nm">Celery</span></li>
-        <li style="--i:5"><i class="mk self"></i><span class="nm">Redis</span></li>
-      </ul></div>
-      <div class="sk-group reveal"><h3>AUDIO</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk self"></i><span class="nm">Crepe</span></li>
-        <li style="--i:1"><i class="mk self"></i><span class="nm">librosa</span></li>
-        <li style="--i:2"><i class="mk self"></i><span class="nm">Demucs</span></li>
-      </ul></div>
-      <div class="sk-group reveal"><h3>DB / INFRA</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk self"></i><span class="nm">PostgreSQL</span></li>
-        <li style="--i:1"><i class="mk self"></i><span class="nm">SQLAlchemy</span></li>
-        <li style="--i:2"><i class="mk self"></i><span class="nm">Docker Compose</span></li>
-        <li style="--i:3"><i class="mk self"></i><span class="nm">Cloudflare Tunnel</span></li>
-      </ul></div>
-      <div class="sk-group reveal"><h3>OTHERS</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk work"></i><span class="nm">Cursor</span></li>
-        <li style="--i:1"><i class="mk self"></i><span class="nm">Claude Code</span></li>
-      </ul></div>
-      <div class="sk-group reveal"><h3>ACADEMIC</h3><ul class="sk-list">
-        <li style="--i:0"><i class="mk class"></i><span class="nm">Python</span></li>
-        <li style="--i:1"><i class="mk class"></i><span class="nm">Java</span></li>
-        <li style="--i:2"><i class="mk class"></i><span class="nm">C</span></li>
-        <li style="--i:3"><i class="mk class"></i><span class="nm">C#</span></li>
-          <li style="--i:4"><i class="mk class"></i><span class="nm">R</span></li>
-      </ul></div>
+      <!-- 上の 4 枠は「何をどこで使ったか」、下の 2 枠は「どう身につけたか」 -->
+      <div class="sk-grid">
+        <div class="sk-box reveal">
+          <div class="sk-head" style="anchor-name:--sk-d1"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>フロントエンド（画面・見た目）</h3><button class="sk-q" type="button" popovertarget="sk-d1" aria-label="フロントエンド の説明"><span>?</span></button></div>
+          <p class="sk-pop" id="sk-d1" popover style="position-anchor:--sk-d1">利用者が直接見て操作する部分を作る技術。</p>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Vocal Analyzer</span><span class="sk-tech">TypeScript · React · Vite</span></li>
+          </ul>
+        </div>
+        <div class="sk-box reveal">
+          <div class="sk-head" style="anchor-name:--sk-d2"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span><h3>バックエンド（サーバー・処理）</h3><button class="sk-q" type="button" popovertarget="sk-d2" aria-label="バックエンド の説明"><span>?</span></button></div>
+          <p class="sk-pop" id="sk-d2" popover style="position-anchor:--sk-d2">画面から届いたデータを受け取って処理し、結果を返す仕組み。歌声の分析もここで行う。</p>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>長期インターン</span><span class="sk-tech">PHP · FuelPHP</span></li>
+            <li style="--i:1"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Vocal Analyzer</span><span class="sk-tech">Python · FastAPI · Celery · Redis · Crepe · librosa · Demucs</span></li>
+          </ul>
+        </div>
+        <div class="sk-box reveal">
+          <div class="sk-head" style="anchor-name:--sk-d3"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h3>データベース・インフラ（保存と公開）</h3><button class="sk-q" type="button" popovertarget="sk-d3" aria-label="データベース・インフラ の説明"><span>?</span></button></div>
+          <p class="sk-pop" id="sk-d3" popover style="position-anchor:--sk-d3">アプリのデータを保管し、外から使える状態で動かし続ける土台の技術。</p>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Vocal Analyzer</span><span class="sk-tech">PostgreSQL · SQLAlchemy · Docker Compose · Cloudflare Tunnel</span></li>
+          </ul>
+        </div>
+        <div class="sk-box reveal">
+          <div class="sk-head"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8zM18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><h3>生成 AI ツール（開発で使用）</h3></div>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>長期インターン</span><span class="sk-tech">Cursor</span></li>
+            <li style="--i:1"><span class="sk-where"><svg class="sk-use" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>個人開発</span><span class="sk-tech">Claude Code</span></li>
+          </ul>
+        </div>
+        <div class="sk-box reveal">
+          <div class="sk-head"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg></span><h3>授業</h3></div>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-tech">Python · Java · C · C# · R</span></li>
+          </ul>
+        </div>
+        <div class="sk-box reveal">
+          <div class="sk-head"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span><h3>学習中</h3></div>
+          <ul class="sk-rows">
+            <li style="--i:0"><span class="sk-where">当サイトで使用</span><span class="sk-tech">Next.js · Tailwind CSS</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
