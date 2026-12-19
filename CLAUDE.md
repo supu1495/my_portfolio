@@ -34,6 +34,7 @@
   - 例：`git config --global`、GitHub のアカウント・リポジトリ設定、PC 全体の設定、グローバルな npm パッケージ
 - このリポジトリの Git の作者（user.name / user.email）は、リポジトリ単位で設定済み。変更しない
 - `git push`（特に `--force`）、ブランチの削除、履歴の書き換えは、実行前に必ず確認すること
+- ブランチの作成・git add・コミット・push・PR・issue は本人が行う。Claude Code はファイルの編集と、ビルド・lint・型チェックなど確認用のコマンドの実行まで
  
 ## 進め方
 - `docs/requirements.md` の 9.1 の順に進める：環境構築 → `data/` → 最初の画面 → 入りの演出 → Works → Skills → Career → Contact → フッター・ナビ → レスポンシブとライト・ダーク → Cloudflare への配信
