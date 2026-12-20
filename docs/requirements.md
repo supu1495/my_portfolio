@@ -227,6 +227,8 @@ About / Works / Skills / Career / Contact の5項目。スマホでは画面下�
 
 例外として、入りの演出（3.1.1）の冒頭の発光では、ライトモードの影を淡い青に変える。ダークモードの白い発光と、ライト・ダークで演出の統一感を出すため。
 
+薄い文字（`--faint`）は背景とのコントラストが WCAG 2.1 AA に届かないため、輪郭線などの飾りにだけ使い、読ませる文字には補助の文字（`--sub`）を使う。
+
 ### 4.2 フォント
 
 | 用途 | フォント | 太さ |
@@ -339,6 +341,7 @@ supu-portfolio/
 │  ├─ opengraph-image.png
 │  └─ globals.css       Tailwind v4（@theme で色とフォント）
 ├─ components/
+│  ├─ Section.tsx       Works〜Contact に共通の枠（見出しと中身の配置）
 │  ├─ hero/             TitleCard、PitchCanvas、LyricsTicker、IntroOverlay
 │  ├─ works/            WorkCard、WaveCanvas、WorkSheet
 │  ├─ skills/           SkillList
@@ -462,6 +465,7 @@ supu-portfolio/
 
 | 版 | 日付 | 内容 |
 | --- | --- | --- |
+| 2.5 | 2026-12-21 | 薄い文字は飾りにだけ使い、読ませる文字には補助の文字を使うことを追加（4.1）。試作のプロフィール欄の項目名と、各セクションの見出しの副題を補助の文字の色に変更。`components/` に Section.tsx を追加（6.3） |
 | 2.4 | 2026-12-20 | 歌詞 4 行目を 17 文字に収まる文に変更（3.1）。`data/` のファイルに song.ts・contact.ts・types.ts を追加（6.3）。Career の長期インターンの時期を「2026.10 – 12」に変更（3.4）。GitHub・X・Zenn のユーザー名、GitHub へのリンクを載せること、Vocal Analyzer のリポジトリを公開することを決定（9.3） |
 | 2.3 | 2026-12-18 | 最初の画面の見出しを Supu にし、我逢人を座右の銘として添える。入りの演出で灯る文字と OGP 画像を Supu に変更。Skills を「分野 × 使った場所」の構成に変更（AUDIO をバックエンドに統合、授業・学習中を独立した枠に、説明は「?」で表示、技術のロゴは使わない） |
 | 2.2 | 2026-12-18 | 8.1 のセキュリティヘッダーに Strict-Transport-Security・X-Frame-Options・Cross-Origin-Opener-Policy・Cross-Origin-Resource-Policy を追加（S03）。4.1 にブラウザの枠の色（theme-color）を追加 |
