@@ -78,7 +78,7 @@ Nov 27, 2026 · @supu
 1. はじめまして、Supu です。
 2. 好きで歌い続けて、2年で90点に。
 3. けれど点数は、想いを映しきれない。
-4. だから、歌を分析するアプリを作った。
+4. そこで、歌唱分析アプリを作成した。
 5. 作って、動かして、確かめて直す。
 6. それが、私の開発のやり方です。
 
@@ -171,9 +171,9 @@ Supu の灯り方：
 | 2026.02 | Vocal Analyzer の開発を始める | — | 5月に初版。10月から開発を再開 |
 | 2026.08 | 短期インターン | 4日間・4人チーム開発 | 学び：作るものを決める段階で、期間内に作り切れるかを確かめて共有すること |
 | 2026.09 | 短期インターン | 6日間・問題解決型 | 学び：利用者の業務を想定すると、理解の解像度が上がる |
-| 2026.10 – 現在 | 長期インターン | Web アプリ開発・PHP / FuelPHP | 学び：issue ごとにブランチと PR を分け、レビューを受けて進める実務の流れ |
+| 2026.10 – 12 | 長期インターン | Web アプリ開発・PHP / FuelPHP | 学び：issue ごとにブランチと PR を分け、レビューを受けて進める実務の流れ |
 
-長期インターンは 12 月末に終了予定。終了後は「2026.10 – 12」に更新する。
+長期インターンは 12 月末に終了予定のため、時期は「2026.10 – 12」と書く。
 
 ### 3.5 Contact
 
@@ -345,7 +345,7 @@ supu-portfolio/
 │  ├─ career/           Timeline
 │  ├─ contact/          Contact
 │  └─ nav/              Nav（現在地の表示）
-├─ data/               profile.ts、works.ts、skills.ts、career.ts
+├─ data/               profile.ts、song.ts、works.ts、skills.ts、career.ts、contact.ts、types.ts
 ├─ public/             動画・画像、_headers（セキュリティヘッダーと X-Robots-Tag）
 ├─ docs/               この要件定義書、試作 HTML
 ├─ wrangler.jsonc      Cloudflare の配信設定
@@ -436,9 +436,10 @@ supu-portfolio/
 
 - [ ] Works 02 に載せる作品と、その説明
 - [ ] Vocal Analyzer のデモ動画とスクリーンショット
-- [ ] GitHub・X・Zenn のユーザー名（Zenn を載せるかも含めて）
+- [x] GitHub・X・Zenn のユーザー名：GitHub は supu1495、X は supu_361、Zenn は supu361（Zenn も載せる）
+- [x] サイトに GitHub へのリンクを載せるか：載せる
 - [ ] 連絡用メールアドレスの局所（例：contact）
-- [ ] Vocal Analyzer の GitHub リポジトリを公開するか
+- [x] Vocal Analyzer の GitHub リポジトリを公開するか：公開する（supu1495/vocal-analyzer）
 - [ ] 長期インターン終了後（12 月末）の Career の更新
 - [ ] 公開日
 
@@ -461,6 +462,7 @@ supu-portfolio/
 
 | 版 | 日付 | 内容 |
 | --- | --- | --- |
+| 2.4 | 2026-12-20 | 歌詞 4 行目を 17 文字に収まる文に変更（3.1）。`data/` のファイルに song.ts・contact.ts・types.ts を追加（6.3）。Career の長期インターンの時期を「2026.10 – 12」に変更（3.4）。GitHub・X・Zenn のユーザー名、GitHub へのリンクを載せること、Vocal Analyzer のリポジトリを公開することを決定（9.3） |
 | 2.3 | 2026-12-18 | 最初の画面の見出しを Supu にし、我逢人を座右の銘として添える。入りの演出で灯る文字と OGP 画像を Supu に変更。Skills を「分野 × 使った場所」の構成に変更（AUDIO をバックエンドに統合、授業・学習中を独立した枠に、説明は「?」で表示、技術のロゴは使わない） |
 | 2.2 | 2026-12-18 | 8.1 のセキュリティヘッダーに Strict-Transport-Security・X-Frame-Options・Cross-Origin-Opener-Policy・Cross-Origin-Resource-Policy を追加（S03）。4.1 にブラウザの枠の色（theme-color）を追加 |
 | 2.1 | 2026-12-06 | 入りの演出（3.1.1・F-11）を追加。文言「スキップ ›」を追加。4.1 に青の使い方の例外を追加。試作に入りの演出を反映 |
