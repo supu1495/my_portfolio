@@ -137,3 +137,55 @@
     max-width: 1120px;
   }
 }
+
+/* ===== 最初の画面の Supu（試作の .title-mark。3.1.1「Supu の灯り方」）=====
+   細い輪郭線の上に、右下にずれた差し色の輪郭（.ol＝版ずれ）と塗り（.lt）を重ねる。
+   入りの演出が --lit（灯った幅）と --lit-mask（境目のぼかし）を書き換えて、左から灯す。
+   どちらも無いときは、最初から灯った状態（最終状態）になる */
+@layer components {
+  .title-mark {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--font-head);
+    font-size: clamp(76px, 23vw, 120px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--faint);
+  }
+  /* 「p」は下に伸びるので、下に余白を足して切れないようにする。
+     重ねた文字は、コピーしたときに Supu が 3 回続かないよう選択の対象から外す */
+  .title-mark .ol,
+  .title-mark .lt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--lit, 104%);
+    padding-bottom: 0.25em;
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .title-mark .ol {
+    left: 3.5px;
+    top: 3.5px;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+  .title-mark .lt {
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+    -webkit-mask-image: var(--lit-mask, none);
+    mask-image: var(--lit-mask, none);
+  }
+
+  @media (min-width: 960px) {
+    .title-mark {
+      font-size: clamp(96px, 8vw, 132px);
+    }
+  }
+}

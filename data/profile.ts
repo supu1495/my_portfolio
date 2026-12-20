@@ -9,8 +9,8 @@ export type Profile = {
   grad: string;
   /** 見出し（h1） */
   heading: string;
-  /** 座右の銘。gloss は副題で、折り返してよい位置で分けてある */
-  motto: { word: string; reading: string; gloss: readonly string[] };
+  /** 座右の銘。label は上に添える見出し、gloss は副題で、折り返してよい位置で分けてある */
+  motto: { label: string; word: string; reading: string; gloss: readonly string[] };
   /** プロフィール欄 */
   credits: readonly { label: string; value: string }[];
 };
@@ -21,6 +21,7 @@ export const PROFILE: Profile = {
   grad: "28卒",
   heading: "Supu",
   motto: {
+    label: "座右の銘",
     word: "我逢人",
     reading: "がほうじん",
     gloss: ["―すべての出逢いが、", "いまの私を", "つくっている。―"],
