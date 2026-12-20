@@ -42,3 +42,6 @@ next-env.d.ts
 
 # wrangler（手元配信の作業用データ）
 .wrangler/
+
+# Claude Code（個人用の設定）
+.claude/settings.local.json
