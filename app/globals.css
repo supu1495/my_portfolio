@@ -119,3 +119,21 @@
     }
   }
 }
+
+/* ===== 共通の横幅（試作の .wrap。4.3）=====
+   中身を中央に寄せ、左右の余白を付ける。最初の画面・main・footer で使う。
+   左右の余白は、iPhone の安全領域のほうが広いときはそちらに合わせる */
+@utility wrap {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding-left: max(var(--pad), var(--safe-l));
+  padding-right: max(var(--pad), var(--safe-r));
+
+  @variant tab {
+    max-width: 760px;
+  }
+  @variant pc {
+    max-width: 1120px;
+  }
+}
