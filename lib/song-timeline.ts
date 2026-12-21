@@ -14,7 +14,7 @@ export type PhraseTiming = { text: string; start: number; end: number; len: numb
 
 export type Timeline = { notes: Note[]; phrases: PhraseTiming[]; total: number };
 
-/** 1 周の長さ（秒）を作る。tempo は 1 拍の秒数 */
+/** SONG から音程バーの並び・行ごとの時間・1 周の長さを作る。tempo は 1 拍の秒数 */
 export function buildTimeline(song: readonly Phrase[], tempo: number): Timeline {
   const notes: Note[] = [];
   const phrases: PhraseTiming[] = [];

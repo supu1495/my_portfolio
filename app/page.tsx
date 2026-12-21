@@ -1,5 +1,6 @@
 // 1 ページの本体。上から About（最初の画面）→ Works → Skills → Career → Contact → フッターの順に並べる（要件定義書 3 章）
 import { Section } from "@/components/Section";
+import { SongPlayer } from "@/components/hero/SongPlayer";
 import { TitleCard } from "@/components/hero/TitleCard";
 import { PROFILE } from "@/data/profile";
 
@@ -17,6 +18,8 @@ export default function Home() {
           {PROFILE.site}
         </div>
         <TitleCard />
+        {/* 音程バーと歌詞。同じ時計で動くので、1 つのクライアント部品にまとめる */}
+        <SongPlayer />
       </section>
 
       <main className="wrap">
