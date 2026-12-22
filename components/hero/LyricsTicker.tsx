@@ -5,6 +5,7 @@
 // 包む要素は作らず、歌詞欄と「1 / 6・もう一度」の 2 つが section の grid の子になる（960px 以上は右の列の 3・4 行目）。
 //
 // 読み上げ：歌詞の 6 行は .lyrics-static の <p> として常に HTML にあり、上から順に読まれる。
+// 「視差効果を減らす」がオンのときと JavaScript が無いときは、この 6 行を見える形で静止して並べ、テロップと操作は隠す（globals.css の still）。
 // 2 行のテロップは見た目だけのもの（aria-hidden）で、それを包む <button> が「次の歌詞へ」の操作になる（Enter・Space でも押せる）。
 // 毎フレーム変わる値（色づいた幅 --w、塗り終わりの data-done）は、React を通さず ref から書き換える（style 属性を HTML に出さないため）
 import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
@@ -138,10 +139,12 @@ export function LyricsTicker({ ref, onNext, onReplay }: LyricsTickerProps) {
 
       {/* 試作は薄い文字の色だが、読ませる文字なので補助の文字の色にする（4.1）。
           「1 / 6」は見た目のテロップの位置なので読み上げさせない */}
-      <div className="lyrics-hint flex items-center justify-between font-mono text-[10.5px] tracking-[0.05em] text-sub pc:col-start-2 pc:row-start-4">
+      {/* 静止表示のとき（「視差効果を減らす」がオン・JavaScript が無い）は、操作できないので隠す */}
+      <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.05em] text-sub still:hidden pc:col-start-2 pc:row-start-4">
         <span aria-hidden="true">{`${line + 1} / ${phrases.length}`}</span>
-        {/* 押せる高さを 44px にする（7 章）。↺ は記号の名前が読まれるので、読み上げから外す */}
-        <button type="button" className="inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" onClick={onReplay}>
+        {/* 押せる高さを 44px にする（7 章）。inline-flex では ↺ のあとの空白が詰まるので、gap で半角 1 文字分あける。
+            ↺ は記号の名前が読まれるので、読み上げから外す */}
+        <button type="button" className="inline-flex min-h-11 items-center gap-[1ch] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" onClick={onReplay}>
           <span aria-hidden="true">↺</span> もう一度
         </button>
       </div>

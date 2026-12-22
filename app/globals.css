@@ -83,6 +83,18 @@
   --breakpoint-pc: 60rem;
 }
 
+/* 静止表示（4.4・F-02）：「視差効果を減らす」がオン、または JavaScript が動かないとき。
+   歌詞は 6 行を静止して並べ、テロップと操作は隠す。CSS だけで切り替えるので、JavaScript を待たず、テロップが一瞬見えることもない。
+   class では still:hidden、CSS では @variant still { … } として使う */
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  @media (scripting: none) {
+    @slot;
+  }
+}
+
 /* ===== 基本のスタイル（試作から移したもの）===== */
 @layer base {
   * {
@@ -203,6 +215,11 @@
     height: 112px;
     border-radius: 4px;
   }
+  @variant still {
+    .lyrics {
+      display: none;
+    }
+  }
   .lyrics:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
@@ -259,6 +276,25 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border-width: 0;
+
+    /* 静止表示では見える形で並べる。文字の大きさはテロップと同じく、17 文字が 1 行に収まる大きさで抑える */
+    @variant still {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      container-type: inline-size;
+
+      p {
+        margin: 0 0 6px;
+        font-size: min(clamp(16px, 4.4vw, 21px), calc(100cqi / 17.5));
+        font-weight: 900;
+        line-height: 1.45;
+      }
+    }
   }
 
   @media (min-width: 640px) {
