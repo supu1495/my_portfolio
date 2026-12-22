@@ -188,4 +188,88 @@
       font-size: clamp(96px, 8vw, 132px);
     }
   }
+
+  /* ===== 歌詞テロップ（試作の .lyrics。3.1・F-02）=====
+     歌詞欄そのものが「次の歌詞へ」のボタン。上段・下段の 2 行を重ねて置き、
+     .lyric-text（色づく前の文字）の上に、同じ文字の .lyric-fill（差し色）を --w の幅だけ見せて、左から色づける。
+     --w と data-done（塗り終わり）は components/hero/LyricsTicker.tsx が ref から書き換える。
+     文字の大きさは試作の値を上限にし、歌詞欄の幅に 17 文字（各行の上限。3.1）が収まるよう 100cqi / 17.5 でも抑える
+     （17 文字 × 字間 0.02em に少しゆとりを足した値）。960〜1100px やスマホの狭い幅で、行がはみ出さないようにするため */
+  .lyrics {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 112px;
+    border-radius: 4px;
+  }
+  .lyrics:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .lyric {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: block;
+    font-size: min(clamp(18px, 5vw, 23px), calc(100cqi / 17.5));
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .lyric-top {
+    top: 8px;
+    text-align: left;
+  }
+  .lyric-bottom {
+    top: 56px;
+    text-align: right;
+  }
+  /* 色づく前の文字は、試作は薄い文字の色だが、読ませる文字なので補助の文字の色にする（4.1） */
+  .lyric-text {
+    position: relative;
+    display: inline-block;
+    color: var(--sub);
+  }
+  .lyric-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w, 0%);
+    overflow: hidden;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .lyric[data-done] .lyric-text {
+    color: var(--ink);
+  }
+  .lyric[data-done] .lyric-fill {
+    width: 0;
+  }
+
+  /* 歌詞の 6 行。ふだんは見えないが読み上げられる（Tailwind の sr-only と同じ隠し方） */
+  .lyrics-static {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .lyrics {
+      height: 124px;
+    }
+    .lyric {
+      font-size: min(clamp(22px, 3.4vw, 28px), calc(100cqi / 17.5));
+    }
+    .lyric-bottom {
+      top: 62px;
+    }
+  }
 }

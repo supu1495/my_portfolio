@@ -6,6 +6,8 @@
 // 描くのは「画面内にある」かつ「タブが表示中」のときだけ。「視差効果を減らす」がオンのときは動かさず、1 枚だけ描く
 import { useEffect, useRef, useState } from "react";
 import { createSongClock } from "@/lib/song-clock";
+import { TIMELINE, secondsToNextPhrase } from "@/lib/song-timeline";
+import { LyricsTicker, type LyricsHandle } from "./LyricsTicker";
 import { PitchCanvas, type PitchHandle } from "./PitchCanvas";
 
 /** 動きを止めるときに描く時刻（秒）。試作と同じ */
@@ -15,18 +17,22 @@ export function SongPlayer() {
   // 時計は作った時点では 0 秒で止まっている。進め始めるのは画面に出たあと（下の useEffect）
   const [clock] = useState(createSongClock);
   const pitchRef = useRef<PitchHandle>(null);
+  const lyricsRef = useRef<LyricsHandle>(null);
 
   useEffect(() => {
     const pitch = pitchRef.current;
-    if (!pitch) return;
+    const lyrics = lyricsRef.current;
+    if (!pitch || !lyrics) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // いま画面内にある、見張っている要素
+    // いま画面内にある、見張っている要素（音程バーと歌詞欄。どちらかが見えていれば動かす）
     const shown = new Set<Element>();
     let raf = 0;
 
+    // 音程バーと歌詞を、同じ時刻で動かす
     const render = (t: number) => {
       pitch.draw(t);
+      lyrics.update(t);
     };
     const frame = () => {
       render(clock.time());
@@ -58,8 +64,7 @@ export function SongPlayer() {
       }
       update();
     });
-    const target = pitch.element();
-    if (target) io.observe(target);
+    for (const target of [pitch.element(), lyrics.element()]) if (target) io.observe(target);
     document.addEventListener("visibilitychange", update);
     motion.addEventListener("change", update);
     update();
@@ -73,5 +78,17 @@ export function SongPlayer() {
     };
   }, [clock]);
 
-  return <PitchCanvas ref={pitchRef} />;
+  // 歌詞のタップで次の行の頭へ、「もう一度」で歌い出しへ。時計ごと動かすので、音程バーも同じ時刻に進む
+  const next = () => {
+    const t = clock.time();
+    clock.seek(t + secondsToNextPhrase(TIMELINE, t));
+  };
+  const replay = () => clock.seek(0);
+
+  return (
+    <>
+      <PitchCanvas ref={pitchRef} />
+      <LyricsTicker ref={lyricsRef} onNext={next} onReplay={replay} />
+    </>
+  );
 }
