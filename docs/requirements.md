@@ -251,7 +251,8 @@ About / Works / Skills / Career / Contact の5項目。スマホでは画面下�
 
 ### 4.4 動き
 
-- 音程バーと Works の波形は、画面外・アプリ非表示のときは描画を止める
+- 音程バーと Works の波形は、画面外・アプリ非表示のときは描画を止める。音程バーと歌詞テロップは、画面内にありタブが表示中のときだけ動かす
+- JavaScript が動かないときも、歌詞の 6 行を静止して並べる
 - 見出しやカードは画面に入ったときにふわっと表示、Skills は右から順に並ぶ
 - 端末で「視差効果を減らす」がオンのときは、すべての動きを止め、静止した状態で全情報を見せる
 - 入りの演出（3.1.1）は、動いている間は光・残像を出さない。発光は「冒頭の発光」と「止まったあとの青への変化」の2か所だけ
@@ -320,7 +321,7 @@ Next.js で作ったページを静的ファイルとして書き出し、Cloudf
 ### 6.2 実装の決めごと
 
 - 画面は基本すべてサーバーコンポーネント（ビルド時に HTML になる）。動く部品だけをクライアントコンポーネント（`'use client'`）にして、読み込む JavaScript を最小にする
-  - クライアント：音程バー、歌詞テロップ、Works の波形、詳細ウィンドウ、Career の線、ナビの現在地、入りの演出
+  - クライアント：音程バーと歌詞テロップ（2 つが共有する旋律の時計を持つ SongPlayer を含む）、Works の波形、詳細ウィンドウ、Career の線、ナビの現在地、入りの演出
 - アニメーションは Canvas と CSS で書き、アニメーション用のライブラリは入れない
 - 入りの演出は `components/hero/` の `IntroOverlay` にまとめる（クライアントコンポーネント、Canvas と CSS のみ）。Supu は Canvas に描かず、最初から `<h1>` として置き、灯り方は CSS（`-webkit-text-stroke`、`mask-image`）で行う
 - 作品・スキル・経歴・プロフィールは `data/` の型付きファイルに分け、画面の部品を触らずに更新できるようにする
@@ -342,12 +343,13 @@ supu-portfolio/
 │  └─ globals.css       Tailwind v4（@theme で色とフォント）
 ├─ components/
 │  ├─ Section.tsx       Works〜Contact に共通の枠（見出しと中身の配置）
-│  ├─ hero/             TitleCard、PitchCanvas、LyricsTicker、IntroOverlay
+│  ├─ hero/             TitleCard、SongPlayer、PitchCanvas、LyricsTicker、IntroOverlay
 │  ├─ works/            WorkCard、WaveCanvas、WorkSheet
 │  ├─ skills/           SkillList
 │  ├─ career/           Timeline
 │  ├─ contact/          Contact
 │  └─ nav/              Nav（現在地の表示）
+├─ lib/                song-timeline.ts（SONG から音程バーと行ごとの時間を作る）、song-clock.ts（旋律の時計）
 ├─ data/               profile.ts、song.ts、works.ts、skills.ts、career.ts、contact.ts、types.ts
 ├─ public/             動画・画像、_headers（セキュリティヘッダーと X-Robots-Tag）
 ├─ docs/               この要件定義書、試作 HTML
@@ -465,6 +467,7 @@ supu-portfolio/
 
 | 版 | 日付 | 内容 |
 | --- | --- | --- |
+| 2.6 | 2026-12-22 | 音程バーと歌詞の時計を SongPlayer に持たせ、計算を lib/ に分ける（6.2・6.3）。音程バーと歌詞テロップは画面内にありタブが表示中のときだけ動かし、JavaScript が動かないときも歌詞を静止して並べる（4.4）。試作の音程バーの注記・歌詞・「1 / 6」を補助の文字の色に、「もう一度」の高さを 44px に、歌詞の文字の大きさを欄の幅に収まる大きさまでに変更 |
 | 2.5 | 2026-12-21 | 薄い文字は飾りにだけ使い、読ませる文字には補助の文字を使うことを追加（4.1）。試作のプロフィール欄の項目名と、各セクションの見出しの副題を補助の文字の色に変更。`components/` に Section.tsx を追加（6.3） |
 | 2.4 | 2026-12-20 | 歌詞 4 行目を 17 文字に収まる文に変更（3.1）。`data/` のファイルに song.ts・contact.ts・types.ts を追加（6.3）。Career の長期インターンの時期を「2026.10 – 12」に変更（3.4）。GitHub・X・Zenn のユーザー名、GitHub へのリンクを載せること、Vocal Analyzer のリポジトリを公開することを決定（9.3） |
 | 2.3 | 2026-12-18 | 最初の画面の見出しを Supu にし、我逢人を座右の銘として添える。入りの演出で灯る文字と OGP 画像を Supu に変更。Skills を「分野 × 使った場所」の構成に変更（AUDIO をバックエンドに統合、授業・学習中を独立した枠に、説明は「?」で表示、技術のロゴは使わない） |

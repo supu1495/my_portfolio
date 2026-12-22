@@ -103,23 +103,24 @@
     .pitch { margin-top:auto; padding-top:26px; }
     .pitch-box { position:relative; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .pitch canvas { display:block; width:100%; height:96px; }
-    .pitch-label { display:flex; justify-content:space-between; margin-top:6px; font-family:var(--mono); font-size:10.5px; color:var(--faint); letter-spacing:.06em; }
+    .pitch-label { display:flex; justify-content:space-between; margin-top:6px; font-family:var(--mono); font-size:10.5px; color:var(--sub); letter-spacing:.06em; }
     .pitch-label b { color:var(--accent); font-weight:400; font-variant-numeric:tabular-nums; }
 
-    /* 歌詞テロップ */
-    .lyrics { margin-top:18px; height:112px; position:relative; cursor:pointer; }
-    .lyric { position:absolute; left:0; right:0; font-weight:900; font-size:clamp(18px,5vw,23px); line-height:1.3; letter-spacing:.02em; white-space:nowrap; transition:opacity .35s, transform .35s; }
+    /* 歌詞テロップ。歌詞欄の構造（button と読み上げ用の 6 行）は実装を正とする
+       文字の大きさは、歌詞欄の幅に 17 文字（各行の上限）が収まるよう 100cqi / 17.5 でも抑える */
+    .lyrics { margin-top:18px; height:112px; position:relative; cursor:pointer; container-type:inline-size; }
+    .lyric { position:absolute; left:0; right:0; font-weight:900; font-size:min(clamp(18px,5vw,23px), calc(100cqi / 17.5)); line-height:1.3; letter-spacing:.02em; white-space:nowrap; transition:opacity .35s, transform .35s; }
     .lyric.l1 { top:8px; text-align:left; }
     .lyric.l2 { top:56px; text-align:right; }
-    .lyric .t { position:relative; display:inline-block; color:var(--faint); }
+    .lyric .t { position:relative; display:inline-block; color:var(--sub); }
     .lyric .t::after { content:attr(data-t); position:absolute; left:0; top:0; width:var(--w,0%); overflow:hidden; color:var(--accent); white-space:nowrap; }
     .lyric.done .t { color:var(--ink); }
     .lyric.done .t::after { width:0; }
     .lyric.out { opacity:0; transform:translateY(-6px); }
     .lyrics.static { height:auto; cursor:default; }
-    .lyrics.static p { margin:0 0 6px; font-weight:900; font-size:clamp(16px,4.4vw,21px); line-height:1.45; }
-    .lyrics-hint { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:var(--faint); letter-spacing:.05em; }
-    .lyrics-hint button { color:var(--sub); padding:6px 0; }
+    .lyrics.static p { margin:0 0 6px; font-weight:900; font-size:min(clamp(16px,4.4vw,21px), calc(100cqi / 17.5)); line-height:1.45; }
+    .lyrics-hint { display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:10.5px; color:var(--sub); letter-spacing:.05em; }
+    .lyrics-hint button { color:var(--sub); display:inline-flex; align-items:center; min-height:44px; padding:0; }
 
     /* ================= セクション共通 ================= */
     .sec { padding:34px 0 8px; }
@@ -317,7 +318,7 @@
       /* Skills：枠を 2 列にする。罫線は行ごとにそろえ、最後の行の 2 枠には引かない */
       .sk-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
       .sk-box:nth-last-child(2):nth-child(odd) { border-bottom:0; }
-      .lyric { font-size:clamp(22px, 3.4vw, 28px); }
+      .lyric { font-size:min(clamp(22px, 3.4vw, 28px), calc(100cqi / 17.5)); }
       .lyrics { height:124px; }
       .lyric.l2 { top:62px; }
     }
